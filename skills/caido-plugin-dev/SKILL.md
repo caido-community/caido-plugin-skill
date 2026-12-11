@@ -835,7 +835,7 @@ const inScope = await sdk.requests.inScope(requestUrl);
 
 **Test HTTPQL Filters:**
 ```typescript
-const matches = sdk.requests.matches('req.ext.eq:".php" AND resp.code.eq:200', request);
+const matches = sdk.requests.matches('req.ext.eq:".php" AND resp.code.eq:200', request, response);
 ```
 
 ### Request/Response Data Models
