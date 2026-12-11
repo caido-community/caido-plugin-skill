@@ -835,7 +835,7 @@ const inScope = await sdk.requests.inScope(requestUrl);
 
 **Test HTTPQL Filters:**
 ```typescript
-const matches = await sdk.requests.matches(request, 'ext:php AND status:200');
+const matches = sdk.requests.matches('req.ext.eq:".php" AND resp.code.eq:200', request, response);
 ```
 
 ### Request/Response Data Models
@@ -1484,7 +1484,7 @@ const caido: Caido<API, Events>;
 
 ```typescript
 try {
-  const result = await sdk.requests.send({ request: spec });
+  const result = await sdk.requests.send(spec);
   // Process result
 } catch (error) {
   sdk.console.error('Request failed:', error);
